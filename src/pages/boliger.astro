@@ -86,8 +86,7 @@ const types = ['Enebolig', 'Tomannsbolig', 'Rekkehus', 'Leilighet', 'Hytte'];
   .bhero h1{color:var(--teal-900)}
   .bhero h1 em{color:var(--teal-700)}
 
-  .fbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-block:1px solid var(--line);transition:top .6s var(--ease)}
-  :global(.hdr.is-solid:not(.is-hidden)) ~ main .fbar{top:72px}
+  .fbar{position:sticky;top:72px;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-block:1px solid var(--line);transition:top .6s var(--ease)}
   .fbar__in{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:76px;flex-wrap:wrap;padding-block:12px}
   .seg{position:relative;display:flex;gap:4px;padding:4px;background:var(--paper);border-radius:999px;overflow-x:auto;scrollbar-width:none;max-width:100%}
   .seg::-webkit-scrollbar{display:none}
