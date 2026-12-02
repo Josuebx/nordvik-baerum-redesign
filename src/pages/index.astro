@@ -1,0 +1,426 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Stars from '../components/Stars.astro';
+import EstateCard from '../components/EstateCard.astro';
+import estates from '../data/estates.json';
+import employees from '../data/employees.json';
+import reviews from '../data/reviews.json';
+import { office } from '../data/site.js';
+
+const pick = ['Erik Werenskiolds vei 10', 'Hammerbakken 40', 'Vollsveien 109A', 'Dagaliveien 9', 'Bærumsveien 227', 'Humleveien 35', 'Bærumsveien 196', 'Vallerveien 93'];
+const featured = pick.map((a) => estates.find((e) => e.addr === a)).filter(Boolean);
+const byAddr = (a) => estates.find((e) => e.addr === a);
+const imgAbout = byAddr('Hammerbakken 40').imgs[0];
+const imgCta = byAddr('Midtre Grøndokkvei 11').imgs[0];
+const paths = [
+  { n: '01', title: 'Selge bolig', text: 'Slik hjelper vi deg til et godt salg', href: '/selge-bolig', img: byAddr('Vollsveien 109A').thumb[0] },
+  { n: '02', title: 'Verdivurdering', text: 'Vi hjelper deg med å se muligheter i boligen din', href: '/selge-bolig#verdivurdering', img: byAddr('Bærumsveien 196').thumb[0] },
+  { n: '03', title: 'Kjøpe bolig', text: `${estates.length} boliger til salgs akkurat nå`, href: '/boliger', img: byAddr('Dagaliveien 9').thumb[0] },
+];
+const groups = [
+  { key: 'alle', label: 'Alle' },
+  { key: 'Ledelse', label: 'Ledelse' },
+  { key: 'Partner', label: 'Partnere' },
+  { key: 'Megler', label: 'Eiendomsmeglere' },
+  { key: 'Fullmektig', label: 'Fullmektiger' },
+  { key: 'Medhjelper', label: 'Medhjelpere' },
+];
+const fmtDate = (d) => new Date(d).toLocaleDateString('nb-NO', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title="Nordvik Bærum · ★4.9 · Eiendomsmegler i Bærum" current="/">
+  <!-- HERO -->
+  <section class="hero bg-teal">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="eyebrow hero__crumb reveal"><span>Kontorer</span><span aria-hidden="true">/</span><span>Bærum</span></p>
+        <h1 class="display reveal" style="--d:.08s">Nordvik<br /><em class="serif-i">Bærum</em></h1>
+      </div>
+      <div class="hero__side reveal" style="--d:.2s">
+        <p class="lead">Eiendomsmegleren for deg som er mer opptatt av bolig enn andre, og som setter kunnskap, tillit og trygghet høyt når du skal selge eller kjøpe.</p>
+        <div class="hero__rating">
+          <Stars value={office.rating} />
+          <p><strong>{office.rating.toString().replace('.', ',')}</strong> av 5 · {office.ratingCount} vurderinger</p>
+        </div>
+        <div class="hero__ctas">
+          <a class="btn" href="/selge-bolig">Avtal møte <Arrow /></a>
+          <a class="btn btn--ghost" href="/boliger">Boliger til salgs <Arrow /></a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap hero__media-wrap">
+      <figure class="hero__media img-reveal">
+        <img src={office.hero} alt="Sommer ved fjorden i Bærum" width="1600" height="1067" fetchpriority="high" />
+      </figure>
+    </div>
+  </section>
+  <div class="wrap hero__info">
+    <dl>
+      <div><dt>Besøk oss</dt><dd>{office.street}, {office.postal}</dd></div>
+      <div><dt>Ring</dt><dd><a href={`tel:${office.tel}`}>{office.phone}</a></dd></div>
+      <div><dt>E-post</dt><dd><a href={`mailto:${office.email}`}>{office.email}</a></dd></div>
+      <div><dt>Fagansvarlig</dt><dd>{office.fagansvarlig}</dd></div>
+    </dl>
+  </div>
+
+  <!-- PATHS -->
+  <section class="section paths">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Hva kan vi hjelpe deg med?</span>
+          <h2 class="h2 reveal">Start der du er<br />i boligreisen.</h2>
+        </div>
+        <p class="muted paths__intro reveal">Ta gjerne kontakt for en boligprat, be om en verdivurdering eller ta en titt på boliger vi har for salg.</p>
+      </div>
+      <ul class="paths__list">
+        {paths.map((p, i) => (
+          <li class="reveal" style={`--d:${i * 0.08}s`}>
+            <a href={p.href} class="path">
+              <span class="path__n">{p.n}</span>
+              <span class="path__title">{p.title}</span>
+              <span class="path__text">{p.text}</span>
+              <span class="path__img" aria-hidden="true"><img src={p.img} alt="" loading="lazy" /></span>
+              <span class="path__go" aria-hidden="true"><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h16.5M12.5 1l4 4-4 4"/></svg></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- LISTINGS -->
+  <section class="section bg-paper listings">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Til salgs</span>
+          <h2 class="h2 reveal">Boliger vi selger<br />i Bærum nå</h2>
+        </div>
+        <div class="rail__ctrl">
+          <a class="link" href="/boliger">Se alle {estates.length} boliger <svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h16.5M12.5 1l4 4-4 4"/></svg></a>
+          <div class="rail__btns">
+            <button class="rbtn" data-rail-prev aria-label="Forrige"><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M18 5H1.5M5.5 1l-4 4 4 4"/></svg></button>
+            <button class="rbtn" data-rail-next aria-label="Neste"><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h16.5M12.5 1l4 4-4 4"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="rail" data-rail>
+      {featured.map((e, i) => <div class="rail__item reveal" style={`--d:${Math.min(i, 3) * 0.08}s`}><EstateCard e={e} /></div>)}
+    </div>
+    <div class="wrap"><div class="rail__bar"><span data-rail-bar></span></div></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about">
+    <div class="wrap about__grid">
+      <figure class="about__img img-reveal"><img src={imgAbout} alt="Klassisk enebolig i Bærum med frodig hage" loading="lazy" width="1600" height="1067" /></figure>
+      <div class="about__txt">
+        <span class="eyebrow">Om kontoret</span>
+        <h2 class="h2 reveal">Vi kjenner hele Bærum godt.</h2>
+        <p class="lead reveal">Vi vet hva boligkjøperne i disse områdene er opptatt av i valget av sitt nye hjem. Gjennom våre digitale løsninger skaper vi interessen du trenger for din bolig på helt nye måter, tilpasset de digitale mediene folk bruker i boligjakten.</p>
+        <dl class="stats">
+          <div class="reveal"><dt><span data-count={office.rating}>{office.rating.toString().replace('.', ',')}</span></dt><dd>Snitt av {office.ratingCount} kundevurderinger</dd></div>
+          <div class="reveal" style="--d:.08s"><dt><span data-count={employees.length}>{employees.length}</span></dt><dd>Meglere og medarbeidere på Bekkestua</dd></div>
+          <div class="reveal" style="--d:.16s"><dt><span data-count={estates.length}>{estates.length}</span></dt><dd>Boliger til salgs akkurat nå</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- BROKERS -->
+  <section class="section bg-paper team" id="meglere">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Talent og erfaring</span>
+          <h2 class="h2 reveal">Finn din megler</h2>
+        </div>
+        <div class="chips" role="tablist" aria-label="Filtrer medarbeidere">
+          {groups.map((g, i) => <button class={`chip${i === 0 ? ' is-on' : ''}`} role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-group={g.key}>{g.label}</button>)}
+        </div>
+      </div>
+      <ul class="team__grid" data-team>
+        {employees.map((p, i) => (
+          <li class={`person${i >= 8 ? ' is-extra' : ''}`} data-g={p.group}>
+            <div class="person__img"><img src={p.img} alt={`Portrett av ${p.name}`} loading="lazy" width="600" height="600" /></div>
+            <h3 class="person__name">{p.name}</h3>
+            <p class="person__title">{p.title.replace(/ \/ /g, ' · ')}</p>
+            <div class="person__contact">
+              <a href={`tel:+47${p.tel}`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>{p.phone}</a>
+              <a href={`mailto:${p.email}`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg>Send e-post</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="team__more"><button class="btn btn--ghost on-light" data-team-more>Vis alle {employees.length} medarbeidere <Arrow /></button></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section bg-teal reviews">
+    <div class="wrap reviews__grid">
+      <div class="reviews__score">
+        <span class="eyebrow">Omtaler</span>
+        <p class="reviews__big"><span data-count={office.rating}>{office.rating.toString().replace('.', ',')}</span></p>
+        <Stars value={office.rating} />
+        <p class="reviews__count">Basert på {office.ratingCount} vurderinger fra kunder av Nordvik Bærum</p>
+      </div>
+      <div class="quotes" data-quotes>
+        <div class="quotes__stage">
+          {reviews.map((r, i) => (
+            <figure class={`quote${i === 0 ? ' is-on' : ''}`} aria-hidden={i === 0 ? 'false' : 'true'}>
+              <blockquote>«{r.text}»</blockquote>
+              <figcaption><strong>{r.name}</strong><span>{fmtDate(r.date)}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="quotes__ctrl">
+          <button class="rbtn rbtn--light" data-q-prev aria-label="Forrige omtale"><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M18 5H1.5M5.5 1l-4 4 4 4"/></svg></button>
+          <p class="quotes__count"><span data-q-i>01</span> / {String(reviews.length).padStart(2, '0')}</p>
+          <button class="rbtn rbtn--light" data-q-next aria-label="Neste omtale"><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h16.5M12.5 1l4 4-4 4"/></svg></button>
+          <div class="quotes__bar"><span data-q-bar></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <figure class="cta__img img-reveal"><img src={imgCta} alt="Eiendom med utsikt over fjorden i solnedgang" loading="lazy" width="1600" height="1067" /></figure>
+    <div class="cta__txt bg-sand">
+      <span class="eyebrow">Verdivurdering</span>
+      <h2 class="h2 reveal">Hva er boligen din verdt i dag?</h2>
+      <p class="lead reveal">En megler som kjenner nabolaget ditt kommer på befaring, ser mulighetene i boligen og gir deg en realistisk vurdering — uforpliktende.</p>
+      <div class="cta__btns reveal">
+        <a class="btn btn--dark" href="/selge-bolig#verdivurdering">Bestill verdivurdering <Arrow /></a>
+        <a class="link" href={`tel:${office.tel}`}>Eller ring {office.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section--tight contact">
+    <div class="wrap contact__grid">
+      <div>
+        <span class="eyebrow">Kontoret</span>
+        <h2 class="h2">Velkommen innom på Bekkestua</h2>
+        <dl class="contact__dl">
+          <div><dt>Adresse</dt><dd>{office.street}<br />{office.postal}</dd></div>
+          <div><dt>Telefon</dt><dd><a class="link" href={`tel:${office.tel}`}>{office.phone}</a></dd></div>
+          <div><dt>E-post</dt><dd><a class="link" href={`mailto:${office.email}`}>{office.email}</a></dd></div>
+          <div><dt>Juridisk navn</dt><dd>{office.legalName}</dd></div>
+        </dl>
+      </div>
+      <div class="contact__map">
+        <iframe title="Kart: Nordvik Bærum, Gamle Ringeriksvei 29C" loading="lazy" src="https://maps.google.com/maps?q=Gamle%20Ringeriksvei%2029C%2C%201357%20Bekkestua&z=15&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO */
+  .hero{padding-top:calc(var(--header-h) + 44px + clamp(40px,6vw,96px));position:relative}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(120px,18vw,260px);background:var(--white)}
+  .hero__grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,96px);align-items:end;padding-bottom:clamp(48px,6vw,88px)}
+  .hero h1{color:var(--white)}
+  .hero h1 em{color:var(--gold);font-weight:300}
+  .hero__crumb{display:flex;gap:10px;color:var(--gold);margin-bottom:28px}
+  .hero__crumb span:nth-child(2){opacity:.5}
+  .hero__side{display:grid;gap:28px;padding-bottom:12px}
+  .hero__side .lead{color:rgba(255,255,255,.86)}
+  .hero__rating{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:15px;color:rgba(255,255,255,.8)}
+  .hero__rating strong{color:var(--white);font-weight:500}
+  .hero__ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .hero__media-wrap{position:relative;z-index:1}
+  .hero__media{margin:0;aspect-ratio:16/7.4;overflow:hidden;background:var(--teal-850)}
+  .hero__media img{width:100%;height:100%;object-fit:cover}
+  .hero__info dl{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0;padding:28px 0 0}
+  .hero__info dt,.contact__dl dt{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-700);margin-bottom:6px}
+  .hero__info dd,.contact__dl dd{margin:0;font-size:16px}
+  .hero__info a{border-bottom:1px solid var(--line);transition:border-color .3s}
+  .hero__info a:hover{border-color:var(--teal-700)}
+
+  /* PATHS */
+  .paths__intro{max-width:400px}
+  .paths__list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .path{display:grid;grid-template-columns:80px 1.1fr 1.2fr 150px 48px;align-items:center;gap:24px;padding:34px 0;border-bottom:1px solid var(--line);position:relative}
+  .path::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--teal-900);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+  .path:hover::before{transform:scaleX(1)}
+  .path__n{font-size:14px;color:var(--teal-700);font-weight:500}
+  .path__title{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.4vw,48px);line-height:1.1;transition:transform .6s var(--ease)}
+  .path:hover .path__title{transform:translateX(12px)}
+  .path__text{color:var(--grey)}
+  .path__img{width:150px;aspect-ratio:4/3;overflow:hidden;clip-path:inset(0 0 0 100%);transition:clip-path .7s var(--ease)}
+  .path__img img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1s var(--ease)}
+  .path:hover .path__img{clip-path:inset(0 0 0 0)}
+  .path:hover .path__img img{transform:scale(1)}
+  .path__go{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);transition:background .45s var(--ease),color .45s,box-shadow .45s}
+  .path__go svg{width:18px}
+  .path:hover .path__go{background:var(--teal-900);color:var(--gold);box-shadow:none}
+
+  /* LISTINGS RAIL */
+  .rail__ctrl{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+  .rail__btns{display:flex;gap:10px}
+  .rbtn{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,45,50,.25);transition:background .4s var(--ease),color .4s,box-shadow .4s,opacity .3s}
+  .rbtn svg{width:18px}
+  .rbtn:hover{background:var(--teal-900);color:var(--gold);box-shadow:none}
+  .rbtn:disabled{opacity:.3;pointer-events:none}
+  .rbtn--light{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:var(--white)}
+  .rbtn--light:hover{background:var(--gold);color:var(--teal-900)}
+  .rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(290px,30vw,420px);gap:clamp(20px,2.4vw,36px);overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)));scroll-padding-inline:max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)));scrollbar-width:none;padding-bottom:8px}
+  .rail::-webkit-scrollbar{display:none}
+  .rail__item{scroll-snap-align:start}
+  .rail__bar{height:1px;background:var(--line);margin-top:40px;position:relative;overflow:hidden}
+  .rail__bar span{position:absolute;left:0;top:0;bottom:0;width:30%;background:var(--teal-900);transition:transform .3s var(--ease)}
+
+  /* ABOUT */
+  .about__grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,7vw,120px);align-items:center}
+  .about__img{margin:0;aspect-ratio:4/5;overflow:hidden}
+  .about__img img{width:100%;height:100%;object-fit:cover}
+  .about__txt{display:grid;gap:28px}
+  .about__txt .eyebrow{color:var(--teal-700)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:20px 0 0;padding-top:32px;border-top:1px solid var(--line)}
+  .stats dt{font-family:var(--serif);font-weight:300;font-size:clamp(44px,4.6vw,68px);line-height:1;color:var(--teal-900)}
+  .stats dd{margin:10px 0 0;font-size:14px;color:var(--grey);line-height:1.45}
+
+  /* TEAM */
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;box-shadow:inset 0 0 0 1px rgba(0,45,50,.2);transition:background .35s var(--ease),color .35s,box-shadow .35s}
+  .chip:hover{box-shadow:inset 0 0 0 1px var(--teal-900)}
+  .chip.is-on{background:var(--teal-900);color:var(--white);box-shadow:none}
+  .team__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.4vw,36px) clamp(16px,2vw,28px)}
+  .person{display:flex;flex-direction:column;gap:6px;animation:pop .7s var(--ease) both}
+  @keyframes pop{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .person[hidden]{display:none}
+  .team:not(.is-all):not(.is-filtered) .person.is-extra{display:none}
+  .person__img{aspect-ratio:1/1;overflow:hidden;background:var(--teal-850);margin-bottom:14px}
+  .person__img img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+  .person:hover .person__img img{transform:scale(1.05)}
+  .person__name{font-size:24px;line-height:1.15}
+  .person__title{font-size:14px;color:var(--grey);min-height:2.9em}
+  .person__contact{display:grid;gap:4px;margin-top:6px;font-size:14px;font-weight:500;color:var(--teal-900)}
+  .person__contact a{display:inline-flex;align-items:center;gap:10px;width:fit-content;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
+  .person__contact a:hover{border-color:currentColor;color:var(--teal-700)}
+  .person__contact svg{width:16px;height:16px;flex:none}
+  .team__more{display:flex;justify-content:center;margin-top:56px}
+  .team.is-all .team__more,.team.is-filtered .team__more{display:none}
+
+  /* REVIEWS */
+  .reviews__grid{display:grid;grid-template-columns:1fr 2fr;gap:clamp(40px,7vw,120px);align-items:start}
+  .reviews__score .eyebrow{color:var(--gold);display:block;margin-bottom:24px}
+  .reviews__big{font-family:var(--serif);font-weight:300;font-size:clamp(96px,11vw,168px);line-height:.9;color:var(--gold);margin-bottom:18px}
+  .reviews__count{margin-top:14px;color:rgba(255,255,255,.75);font-size:15px;max-width:260px}
+  .reviews .stars svg{width:20px;height:20px}
+  .quotes__stage{display:grid;min-height:clamp(260px,24vw,320px)}
+  .quote{grid-area:1/1;margin:0;opacity:0;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .35s var(--ease);pointer-events:none;visibility:hidden;transition-property:opacity,transform,visibility}
+  .quote.is-on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition-duration:.8s;transition-delay:.3s}
+  .quote blockquote{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(28px,3.2vw,46px);line-height:1.2}
+  .quote figcaption{margin-top:28px;display:flex;gap:16px;align-items:baseline;font-size:15px;color:rgba(255,255,255,.75)}
+  .quote figcaption strong{color:var(--gold);font-weight:500}
+  .quotes__ctrl{display:flex;align-items:center;gap:18px;margin-top:36px;flex-wrap:wrap}
+  .quotes__count{font-size:14px;letter-spacing:.1em;color:rgba(255,255,255,.75);min-width:64px;text-align:center}
+  .quotes__bar{flex:1;min-width:120px;height:1px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+  .quotes__bar span{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+  .quotes__bar span.run{animation:qbar 7s linear forwards}
+  @keyframes qbar{to{transform:scaleX(1)}}
+
+  /* CTA */
+  .cta{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
+  .cta__img{margin:0;overflow:hidden}
+  .cta__img img{width:100%;height:100%;object-fit:cover}
+  .cta__txt{display:grid;align-content:center;gap:26px;padding:clamp(48px,7vw,120px)}
+  .cta__txt .eyebrow{color:var(--teal-700)}
+  .cta__txt h2{color:var(--teal-900);max-width:520px}
+  .cta__txt .lead{color:#3c4a4b;max-width:500px}
+  .cta__btns{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+
+  /* CONTACT */
+  .contact__grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(40px,6vw,96px);align-items:center}
+  .contact .eyebrow{color:var(--teal-700);display:block;margin-bottom:18px}
+  .contact__dl{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:40px 0 0}
+  .contact__map{aspect-ratio:4/3;overflow:hidden;background:var(--mist)}
+  .contact__map iframe{width:100%;height:100%;border:0;filter:grayscale(.35) contrast(1.02)}
+
+  @media (max-width:1024px){
+    .hero__grid{grid-template-columns:1fr;align-items:start}
+    .hero__info dl{grid-template-columns:1fr 1fr}
+    .path{grid-template-columns:48px 1fr 48px;gap:12px 16px}
+    .path__text{grid-column:2/3;grid-row:2}
+    .path__img{display:none}
+    .path__go{grid-column:3;grid-row:1/3}
+    .about__grid,.reviews__grid,.contact__grid{grid-template-columns:1fr}
+    .about__img{aspect-ratio:4/3}
+    .team__grid{grid-template-columns:repeat(3,1fr)}
+    .cta{grid-template-columns:1fr}
+    .cta__img{aspect-ratio:16/10}
+  }
+  @media (max-width:640px){
+    .hero{padding-top:calc(72px + 48px)}
+    .hero__media{aspect-ratio:4/3}
+    .hero__info dl{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr;gap:20px}
+    .stats div{display:flex;align-items:baseline;gap:18px}
+    .stats dd{margin:0}
+    .team__grid{grid-template-columns:1fr 1fr}
+    .person__name{font-size:20px}
+    .contact__dl{grid-template-columns:1fr}
+    .rail{grid-auto-columns:82vw}
+  }
+</style>
+
+<script>
+  // Listings rail
+  const rail = document.querySelector('[data-rail]');
+  const prev = document.querySelector('[data-rail-prev]');
+  const next = document.querySelector('[data-rail-next]');
+  const bar = document.querySelector('[data-rail-bar]');
+  const step = () => (rail.querySelector('.rail__item')?.getBoundingClientRect().width || 400) + 32;
+  prev?.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next?.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+  const upd = () => {
+    const max = rail.scrollWidth - rail.clientWidth;
+    const p = max > 0 ? rail.scrollLeft / max : 0;
+    const w = rail.clientWidth / rail.scrollWidth;
+    bar.style.width = `${w * 100}%`;
+    bar.style.transform = `translateX(${(p * (1 - w) / w) * 100}%)`;
+    prev.disabled = rail.scrollLeft < 4; next.disabled = rail.scrollLeft > max - 4;
+  };
+  rail?.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+
+  // Team filter
+  const team = document.querySelector('.team');
+  const chips = document.querySelectorAll('.chip');
+  const people = document.querySelectorAll('.person');
+  chips.forEach((c) => c.addEventListener('click', () => {
+    chips.forEach((x) => { x.classList.toggle('is-on', x === c); x.setAttribute('aria-selected', String(x === c)); });
+    const g = c.dataset.group;
+    team.classList.toggle('is-filtered', g !== 'alle');
+    people.forEach((p) => {
+      const show = g === 'alle' || p.dataset.g === g;
+      p.hidden = !show;
+      if (show) { p.style.animation = 'none'; p.offsetHeight; p.style.animation = ''; }
+    });
+  }));
+  document.querySelector('[data-team-more]')?.addEventListener('click', () => team.classList.add('is-all'));
+
+  // Reviews slider
+  const qs = [...document.querySelectorAll('.quote')];
+  const qi = document.querySelector('[data-q-i]');
+  const qbar = document.querySelector('[data-q-bar]');
+  let cur = 0; let timer;
+  const show = (n) => {
+    qs[cur].classList.remove('is-on'); qs[cur].setAttribute('aria-hidden', 'true');
+    cur = (n + qs.length) % qs.length;
+    qs[cur].classList.add('is-on'); qs[cur].setAttribute('aria-hidden', 'false');
+    qi.textContent = String(cur + 1).padStart(2, '0');
+    qbar.classList.remove('run'); qbar.offsetWidth; qbar.classList.add('run');
+    clearTimeout(timer); timer = setTimeout(() => show(cur + 1), 7000);
+  };
+  document.querySelector('[data-q-prev]')?.addEventListener('click', () => show(cur - 1));
+  document.querySelector('[data-q-next]')?.addEventListener('click', () => show(cur + 1));
+  const qio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { show(cur); qio.disconnect(); } }, { threshold: 0.4 });
+  qio.observe(document.querySelector('[data-quotes]'));
+</script>

@@ -1,0 +1,222 @@
+[
+ {
+  "name": "Jan-Petter Solberg Hansen",
+  "title": "Daglig leder / Eiendomsmegler / Partner",
+  "slug": "jan-petter-solberg-hansen",
+  "email": "j.hansen@nordvikbolig.no",
+  "phone": "906 56 346",
+  "tel": "90656346",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/jan-petter-solberg-hansen-652835423718-medium.jpg",
+  "group": "Ledelse"
+ },
+ {
+  "name": "Suzanne Linde Hansen",
+  "title": "Fagansvarlig / Kontorsjef / Eiendomsmegler",
+  "slug": "suzanne-linde-hansen",
+  "email": "s.hansen@nordvikbolig.no",
+  "phone": "930 25 300",
+  "tel": "93025300",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/suzanne-linde-hansen-652835423727-medium.jpg",
+  "group": "Ledelse"
+ },
+ {
+  "name": "Sverre Wiborg",
+  "title": "Salgsleder / Eiendomsmegler / Partner",
+  "slug": "sverre-wiborg",
+  "email": "s.wiborg@nordvikbolig.no",
+  "phone": "926 15 943",
+  "tel": "92615943",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/sverre-ivar-skaarberg-wiborg-652835423725-medium.jpg",
+  "group": "Ledelse"
+ },
+ {
+  "name": "Camilla Ringnes",
+  "title": "Eiendomsmegler / Partner",
+  "slug": "camilla-ringnes",
+  "email": "c.ringnes@nordvikbolig.no",
+  "phone": "984 92 063",
+  "tel": "98492063",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/camilla-ringnes-652835423712-medium.jpg",
+  "group": "Partner"
+ },
+ {
+  "name": "Esben Mandelid",
+  "title": "Eiendomsmegler / Partner",
+  "slug": "esben-mandelid",
+  "email": "e.mandelid@nordvikbolig.no",
+  "phone": "900 99 940",
+  "tel": "90099940",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/esben-mandelid-652835423714-medium.jpg",
+  "group": "Partner"
+ },
+ {
+  "name": "Eystein Garathun Næss",
+  "title": "Eiendomsmegler / Partner",
+  "slug": "eystein-garathun-naess",
+  "email": "e.naess@nordvikbolig.no",
+  "phone": "951 69 623",
+  "tel": "95169623",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/eystein-garathun-naess-652835428590-medium.jpg",
+  "group": "Partner"
+ },
+ {
+  "name": "Kim Gjelseth",
+  "title": "Eiendomsmegler / Partner",
+  "slug": "kim-gjelseth",
+  "email": "k.gjelseth@nordvikbolig.no",
+  "phone": "934 97 997",
+  "tel": "93497997",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/kim-gjelseth-652835423720-medium.jpg",
+  "group": "Partner"
+ },
+ {
+  "name": "Fridtjof Schmidt",
+  "title": "Eiendomsmegler",
+  "slug": "fridtjof-schmidt",
+  "email": "f.schmidt@nordvikbolig.no",
+  "phone": "948 91 455",
+  "tel": "94891455",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/fridtjof-schmidt-652835423715-medium.jpg",
+  "group": "Megler"
+ },
+ {
+  "name": "Martin Sedenius Føllesdal",
+  "title": "Eiendomsmegler",
+  "slug": "martin-sedenius-follesdal",
+  "email": "m.follesdal@nordvikbolig.no",
+  "phone": "971 06 664",
+  "tel": "97106664",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/martin-sedenius-follesdal-652835423721-medium.jpg",
+  "group": "Megler"
+ },
+ {
+  "name": "Guttorm B. Olsen",
+  "title": "Eiendomsmegler",
+  "slug": "guttorm-b-olsen",
+  "email": "g.olsen@nordvikbolig.no",
+  "phone": "918 98 488",
+  "tel": "91898488",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/guttorm-b-olsen-652835423716-medium.jpg",
+  "group": "Megler"
+ },
+ {
+  "name": "Runa Røhmer Moen",
+  "title": "Eiendomsmegler",
+  "slug": "runa-rohmer-moen",
+  "email": "r.moen@nordvikbolig.no",
+  "phone": "950 80 751",
+  "tel": "95080751",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/runa-rohmer-moen-652835423724-medium.jpg",
+  "group": "Megler"
+ },
+ {
+  "name": "Hanne Marie Ottesen",
+  "title": "Eiendomsmegler / Backoffice",
+  "slug": "hanne-marie-ottesen",
+  "email": "h.ottesen@nordvikbolig.no",
+  "phone": "950 18 155",
+  "tel": "95018155",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/hanne-marie-ottesen-652835423726-medium.jpg",
+  "group": "Megler"
+ },
+ {
+  "name": "Charlotte Thaulow Steen",
+  "title": "Eiendomsmeglerfullmektig",
+  "slug": "charlotte-thaulow-steen",
+  "email": "c.thaulow@nordvikbolig.no",
+  "phone": "410 08 454",
+  "tel": "41008454",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/charlotte-thaulow-steen-652835423713-medium.jpg",
+  "group": "Fullmektig"
+ },
+ {
+  "name": "Panadda Næss",
+  "title": "Eiendomsmeglerfullmektig",
+  "slug": "panadda-naess",
+  "email": "p.naess@nordvikbolig.no",
+  "phone": "452 29 387",
+  "tel": "45229387",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/panadda-naess-652835428592-medium.jpg",
+  "group": "Fullmektig"
+ },
+ {
+  "name": "Vilde Kvam",
+  "title": "Eiendomsmeglerfullmektig",
+  "slug": "vilde-kvam",
+  "email": "v.kvam@nordvikbolig.no",
+  "phone": "478 61 486",
+  "tel": "47861486",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/vilde-kvam-657130402082-medium.jpg",
+  "group": "Fullmektig"
+ },
+ {
+  "name": "Marthe Hansen",
+  "title": "Eiendomsmeglerfullmektig / Backoffice",
+  "slug": "marthe-hansen",
+  "email": "m.hansen@nordvikbolig.no",
+  "phone": "902 71 910",
+  "tel": "90271910",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/marthe-hansen-657130430677-medium.jpg",
+  "group": "Fullmektig"
+ },
+ {
+  "name": "Nora Mjøsund",
+  "title": "Medhjelper",
+  "slug": "nora-mjosund",
+  "email": "n.mjosund@nordvikbolig.no",
+  "phone": "950 87 656",
+  "tel": "95087656",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/nora-mjosund-657130432649-medium.jpg",
+  "group": "Medhjelper"
+ },
+ {
+  "name": "Sander Jonassen Fure",
+  "title": "Medhjelper",
+  "slug": "sander-jonassen-fure",
+  "email": "s.fure@nordvikbolig.no",
+  "phone": "986 90 262",
+  "tel": "98690262",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/sander-jonassen-fure-661425415134-medium.jpg",
+  "group": "Medhjelper"
+ },
+ {
+  "name": "Hermine Wold",
+  "title": "Eiendomsmeglerfullmektig",
+  "slug": "hermine-wold",
+  "email": "h.wold@nordvikbolig.no",
+  "phone": "468 64 458",
+  "tel": "46864458",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/hermine-wold-661425433465-medium.jpg",
+  "group": "Fullmektig"
+ },
+ {
+  "name": "Børre Gåsvær",
+  "title": "Eiendomsmegler / Partner",
+  "slug": "borre-gasvaer",
+  "email": "b.gasvar@nordvikbolig.no",
+  "phone": "920 72 780",
+  "tel": "92072780",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/borre-gasvaer-652835423711-medium.jpg",
+  "group": "Partner"
+ },
+ {
+  "name": "Janne Jæger-Amland",
+  "title": "Eiendomsmegler MNEF / Partner",
+  "slug": "janne-jaeger-amland",
+  "email": "j.amland@nordvikbolig.no",
+  "phone": "917 79 993",
+  "tel": "91779993",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/janne-jaeger-amland-648540418989-medium.jpg",
+  "group": "Partner"
+ },
+ {
+  "name": "Filip Bigum Borgen",
+  "title": "Medhjelper",
+  "slug": "filip-bigum-borgen",
+  "email": "f.borgen@nordvikbolig.no",
+  "phone": "901 76 993",
+  "tel": "90176993",
+  "img": "https://d1j4wdkidt72cf.cloudfront.net/employees/filip-bigum-borgen-661425448107-medium.jpg",
+  "group": "Medhjelper"
+ }
+]

@@ -1,0 +1,170 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import EstateCard from '../components/EstateCard.astro';
+import estates from '../data/estates.json';
+import { office } from '../data/site.js';
+
+const cats = ['Alle', 'Bolig', 'Fritid', 'Nybygg', 'Næring'];
+const count = (c) => c === 'Alle' ? estates.length : estates.filter((e) => e.cat === c).length;
+const types = ['Enebolig', 'Tomannsbolig', 'Rekkehus', 'Leilighet', 'Hytte'];
+---
+<Base title="Boliger til salgs · Nordvik Bærum" theme="light" current="/boliger" description="Se alle boliger Nordvik Bærum har til salgs – eneboliger, rekkehus, leiligheter og fritidsboliger.">
+  <section class="bhero">
+    <div class="wrap">
+      <p class="eyebrow crumb reveal"><a href="/">Nordvik Bærum</a><span aria-hidden="true">/</span><span>Boliger</span></p>
+      <div class="bhero__row">
+        <h1 class="h1 reveal" style="--d:.06s">Boliger til salgs<br /><em class="serif-i">fra Nordvik Bærum</em></h1>
+        <p class="lead muted reveal" style="--d:.14s">Fra eneboliger på Haslum og Stabekk til hytter på fjellet. Filtrer på det du ser etter — hver bolig åpner med full prospekt og visningstider.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="fbar" data-fbar>
+    <div class="wrap fbar__in">
+      <div class="seg" role="tablist" aria-label="Kategori">
+        {cats.map((c, i) => (
+          <button class={`seg__b${i === 0 ? ' is-on' : ''}`} role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-cat={c}>
+            {c}<sup>{count(c)}</sup>
+          </button>
+        ))}
+        <span class="seg__ink" aria-hidden="true"></span>
+      </div>
+      <div class="fbar__right">
+        <label class="sel"><span class="sr-only">Boligtype</span>
+          <select data-type>
+            <option value="">Alle boligtyper</option>
+            {types.map((t) => <option value={t}>{t}</option>)}
+          </select>
+        </label>
+        <label class="sel"><span class="sr-only">Sortering</span>
+          <select data-sort>
+            <option value="new">Nyeste først</option>
+            <option value="price-asc">Pris: lav til høy</option>
+            <option value="price-desc">Pris: høy til lav</option>
+            <option value="size-desc">Størst først</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <section class="results">
+    <div class="wrap">
+      <p class="results__count" aria-live="polite"><strong data-n>{estates.length}</strong> boliger</p>
+      <div class="grid" data-grid>
+        {estates.map((e, i) => <div class="grid__item" data-i={i}><EstateCard e={e} eager={i < 3} /></div>)}
+      </div>
+      <div class="empty" data-empty hidden>
+        <h2 class="h3">Ingen boliger matcher filteret akkurat nå.</h2>
+        <p class="muted">Prøv en annen kategori, eller la oss varsle deg når noe dukker opp.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sell bg-teal">
+    <div class="wrap sell__in">
+      <div>
+        <span class="eyebrow">Skal du selge først?</span>
+        <h2 class="h2">Vi hjelper deg med å se muligheter i boligen din.</h2>
+      </div>
+      <div class="sell__btns">
+        <a class="btn" href="/selge-bolig#verdivurdering">Bestill verdivurdering <Arrow /></a>
+        <a class="btn btn--ghost" href={`tel:${office.tel}`}>Ring {office.phone} <Arrow /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .bhero{padding:calc(var(--header-h) + 44px + clamp(40px,6vw,88px)) 0 clamp(40px,5vw,64px)}
+  .crumb{display:flex;gap:10px;color:var(--teal-700);margin-bottom:28px}
+  .crumb a{border-bottom:1px solid transparent;transition:border-color .3s}
+  .crumb a:hover{border-color:currentColor}
+  .crumb span:first-of-type{opacity:.5}
+  .bhero__row{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:end}
+  .bhero h1{color:var(--teal-900)}
+  .bhero h1 em{color:var(--teal-700)}
+
+  .fbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-block:1px solid var(--line);transition:top .6s var(--ease)}
+  :global(.hdr.is-solid:not(.is-hidden)) ~ main .fbar{top:72px}
+  .fbar__in{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:76px;flex-wrap:wrap;padding-block:12px}
+  .seg{position:relative;display:flex;gap:4px;padding:4px;background:var(--paper);border-radius:999px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+  .seg::-webkit-scrollbar{display:none}
+  .seg__b{position:relative;z-index:1;padding:11px 20px;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap;transition:color .45s var(--ease)}
+  .seg__b sup{font-size:11px;margin-left:5px;opacity:.6}
+  .seg__b.is-on{color:var(--white)}
+  .seg__ink{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--teal-900);transition:transform .55s var(--ease),width .55s var(--ease)}
+  .fbar__right{display:flex;gap:10px}
+  .sel{position:relative}
+  .sel select{appearance:none;font:inherit;font-size:15px;font-weight:500;color:var(--teal-900);background:var(--white);border:1px solid var(--line);border-radius:999px;padding:12px 44px 12px 20px;cursor:pointer;transition:border-color .3s}
+  .sel select:hover,.sel select:focus{border-color:var(--teal-900);outline:none}
+  .sel::after{content:"";position:absolute;right:20px;top:50%;width:7px;height:7px;border-right:1.4px solid var(--teal-900);border-bottom:1.4px solid var(--teal-900);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+
+  .results{padding:40px 0 clamp(80px,10vw,140px)}
+  .results__count{font-size:15px;color:var(--grey);margin-bottom:28px}
+  .results__count strong{color:var(--teal-900);font-weight:500}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(40px,4vw,64px) clamp(20px,2.4vw,36px)}
+  .grid__item{animation:in .7s var(--ease) both;animation-delay:var(--d,0s)}
+  .grid__item[hidden]{display:none}
+  @keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .empty{padding:64px 0;text-align:center;display:grid;gap:12px}
+
+  .sell{padding:clamp(72px,9vw,120px) 0}
+  .sell__in{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+  .sell .eyebrow{color:var(--gold);display:block;margin-bottom:18px}
+  .sell h2{max-width:720px}
+  .sell__btns{display:flex;gap:12px;flex-wrap:wrap}
+
+  @media (max-width:1024px){ .grid{grid-template-columns:1fr 1fr} .bhero__row{grid-template-columns:1fr} }
+  @media (max-width:640px){
+    .grid{grid-template-columns:1fr}
+    .fbar__right{width:100%}.sel{flex:1}.sel select{width:100%}
+    .bhero{padding-top:calc(72px + 44px)}
+  }
+</style>
+
+<script>
+  const btns = [...document.querySelectorAll('.seg__b')];
+  const ink = document.querySelector('.seg__ink');
+  const typeSel = document.querySelector('[data-type]');
+  const sortSel = document.querySelector('[data-sort]');
+  const grid = document.querySelector('[data-grid]');
+  const items = [...grid.children];
+  const nEl = document.querySelector('[data-n]');
+  const empty = document.querySelector('[data-empty]');
+  let cat = 'Alle';
+
+  const moveInk = () => {
+    const on = btns.find((b) => b.classList.contains('is-on'));
+    ink.style.width = on.offsetWidth + 'px';
+    ink.style.transform = `translateX(${on.offsetLeft}px)`;
+  };
+  const apply = () => {
+    const t = typeSel.value; const s = sortSel.value;
+    const card = (el) => el.querySelector('.card').dataset;
+    const sorted = [...items].sort((a, b) => {
+      const A = card(a), B = card(b);
+      if (s === 'price-asc') return (+A.price || 1e12) - (+B.price || 1e12);
+      if (s === 'price-desc') return (+B.price) - (+A.price);
+      if (s === 'size-desc') return (+B.size) - (+A.size);
+      return a.dataset.i - b.dataset.i;
+    });
+    let n = 0;
+    sorted.forEach((el) => {
+      const d = card(el);
+      const show = (cat === 'Alle' || d.cat === cat) && (!t || d.type === t);
+      el.hidden = !show;
+      grid.appendChild(el);
+      if (show) { el.style.setProperty('--d', `${Math.min(n, 8) * 0.04}s`); el.style.animation = 'none'; el.offsetHeight; el.style.animation = ''; n++; }
+    });
+    nEl.textContent = n; empty.hidden = n > 0;
+  };
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', String(x === b)); });
+    cat = b.dataset.cat; moveInk(); apply();
+  }));
+  typeSel.addEventListener('change', apply); sortSel.addEventListener('change', apply);
+  window.addEventListener('resize', moveInk);
+  document.fonts.ready.then(moveInk); moveInk();
+</script>

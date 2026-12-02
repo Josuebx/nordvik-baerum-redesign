@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+const { title, description = 'Nordvik Bærum – eiendomsmegler i Bærum. Selge bolig, verdivurdering og boliger til salgs.', theme = 'dark', current = '' } = Astro.props;
+---
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#002D32" />
+  <link rel="icon" type="image/png" href="https://static.nordvikbolig.no/icons/favicon-32x32.png" />
+  <link rel="preload" href="/fonts/basel-classic-light.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/basel-grotesk-regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://d1j4wdkidt72cf.cloudfront.net" />
+</head>
+<body>
+  <a class="skip" href="#main">Hopp til innhold</a>
+  <Header theme={theme} current={current} />
+  <main id="main"><slot /></main>
+  <Footer />
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.querySelectorAll('.reveal,.img-reveal').forEach((el) => io.observe(el));
+
+    // count-up numbers
+    const cio = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target; cio.unobserve(el);
+        const end = parseFloat(el.dataset.count); const dec = (el.dataset.count.split('.')[1] || '').length;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const t0 = performance.now(); const dur = reduce ? 0 : 1600;
+        const step = (t) => {
+          const p = dur ? Math.min(1, (t - t0) / dur) : 1; const v = end * (1 - Math.pow(1 - p, 4));
+          el.textContent = v.toFixed(dec).replace('.', ',');
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('[data-count]').forEach((el) => cio.observe(el));
+  </script>
+  <style is:global>
+    .skip{position:fixed;left:16px;top:-60px;z-index:100;background:var(--gold);color:var(--teal-900);padding:10px 16px;border-radius:999px;transition:top .3s}
+    .skip:focus{top:16px}
+  </style>
+</body>
+</html>

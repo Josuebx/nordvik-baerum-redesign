@@ -1,0 +1,164 @@
+---
+import Logo from './Logo.astro';
+import Arrow from './Arrow.astro';
+import { primaryNav, sellNav, secondaryNav, office } from '../data/site.js';
+const { theme = 'dark', current = '' } = Astro.props;
+const item = (n) => ({ ...n, active: n.href && n.href === current });
+---
+<header class={`hdr hdr--${theme}`} data-header>
+  <div class="hdr__util">
+    <div class="wrap hdr__util-in">
+      <p class="hdr__office"><span class="dot" aria-hidden="true"></span>{office.name} · {office.street}, {office.postal}</p>
+      <nav aria-label="Sekundær">
+        <ul class="nav nav--small">
+          {secondaryNav.map((n) => <li><a class="nav__a" aria-disabled="true">{n.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap hdr__main">
+    <a href="/" class="hdr__logo" aria-label="Nordvik Bærum – til forsiden"><Logo /></a>
+
+    <nav class="hdr__nav" aria-label="Hovedmeny">
+      <ul class="nav">
+        {primaryNav.map(item).map((n) => (
+          <li>{n.href
+            ? <a class={`nav__a${n.active ? ' is-active' : ''}`} href={n.href} aria-current={n.active ? 'page' : undefined}>{n.label}</a>
+            : <a class="nav__a" aria-disabled="true">{n.label}</a>}</li>
+        ))}
+      </ul>
+      <span class="nav__sep" aria-hidden="true"></span>
+      <ul class="nav">
+        {sellNav.map(item).map((n) => (
+          <li>{n.href
+            ? <a class={`nav__a${n.active ? ' is-active' : ''}`} href={n.href} aria-current={n.active ? 'page' : undefined}>{n.label}</a>
+            : <a class="nav__a" aria-disabled="true">{n.label}</a>}</li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hdr__cta">
+      <a class="hdr__phone" href={`tel:${office.tel}`}>{office.phone}</a>
+      <a class="btn btn--sm" href="/selge-bolig#verdivurdering">Verdivurdering <Arrow /></a>
+    </div>
+
+    <button class="burger" aria-expanded="false" aria-controls="mnav" data-burger>
+      <span class="sr-only">Meny</span><i></i><i></i>
+    </button>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" data-mnav hidden>
+  <div class="mnav__in wrap">
+    <div class="mnav__group">
+      <p class="eyebrow">Boliger</p>
+      <ul>{primaryNav.map((n, i) => <li style={`--i:${i}`}>{n.href ? <a href={n.href}>{n.label}</a> : <a aria-disabled="true">{n.label}</a>}</li>)}</ul>
+    </div>
+    <div class="mnav__group">
+      <p class="eyebrow">Selge</p>
+      <ul>{sellNav.map((n, i) => <li style={`--i:${i + 4}`}>{n.href ? <a href={n.href}>{n.label}</a> : <a aria-disabled="true">{n.label}</a>}</li>)}</ul>
+    </div>
+    <ul class="mnav__small">{secondaryNav.map((n) => <li><a aria-disabled="true">{n.label}</a></li>)}</ul>
+    <div class="mnav__contact">
+      <a href={`tel:${office.tel}`}>{office.phone}</a>
+      <a href={`mailto:${office.email}`}>{office.email}</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .hdr{position:fixed;inset:0 0 auto 0;z-index:50;color:var(--white);transition:transform .6s var(--ease),background-color .5s var(--ease),color .5s var(--ease),box-shadow .5s var(--ease)}
+  .hdr--light{color:var(--teal-900)}
+  .hdr.is-solid{background:var(--teal-900);color:var(--white);box-shadow:0 1px 0 rgba(255,255,255,.06),0 18px 40px -24px rgba(0,0,0,.45)}
+  .hdr--light.is-solid{background:rgba(255,255,255,.97);color:var(--teal-900);box-shadow:0 1px 0 var(--line)}
+  .hdr.is-hidden{transform:translateY(-100%)}
+
+  .hdr__util{font-size:13px;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent);overflow:hidden;max-height:44px;transition:max-height .5s var(--ease),opacity .4s,border-color .4s}
+  .hdr.is-solid .hdr__util{max-height:0;opacity:0;border-color:transparent}
+  .hdr__util-in{display:flex;justify-content:space-between;align-items:center;height:44px;gap:24px}
+  .hdr__office{display:flex;align-items:center;gap:10px;opacity:.82}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+  .hdr__main{display:flex;align-items:center;gap:clamp(20px,3vw,48px);height:84px;transition:height .5s var(--ease)}
+  .hdr.is-solid .hdr__main{height:72px}
+  .hdr__logo{width:150px;flex:none;color:var(--gold);transition:opacity .3s}
+  .hdr--light .hdr__logo{color:var(--teal-900)}
+  .hdr--light.is-solid .btn--sm{--bg:var(--teal-900);--fg:var(--white);--hover:var(--teal-700)}
+  .hdr--light.is-solid .nav__a.is-active{color:var(--teal-700)}
+  .hdr--light.is-solid .nav__a::after{background:var(--teal-700)}
+  .hdr__logo:hover{opacity:.8}
+
+  .hdr__nav{display:flex;align-items:center;gap:clamp(16px,2vw,30px);margin-right:auto}
+  .nav{display:flex;align-items:center;gap:clamp(16px,1.9vw,30px);list-style:none;margin:0;padding:0}
+  .nav--small{gap:22px}
+  .nav__sep{width:1px;height:18px;background:currentColor;opacity:.25}
+  .nav__a{position:relative;display:inline-block;font-size:15px;font-weight:500;padding-block:6px;cursor:default;white-space:nowrap}
+  .nav--small .nav__a{font-size:13px;font-weight:400;opacity:.82;transition:opacity .3s}
+  .nav--small .nav__a:hover{opacity:1}
+  .nav__a[href]{cursor:pointer}
+  .nav__a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+  .nav__a:hover::after,.nav__a.is-active::after{transform:scaleX(1);transform-origin:left}
+  .nav__a.is-active{color:var(--gold)}
+  .hdr--light:not(.is-solid) .nav__a.is-active{color:var(--teal-700)}
+  .hdr--light:not(.is-solid) .nav__a::after{background:var(--teal-700)}
+
+  .hdr__cta{display:flex;align-items:center;gap:22px}
+  .hdr__phone{font-size:15px;font-weight:500;letter-spacing:.02em;opacity:.9;transition:opacity .3s}
+  .hdr__phone:hover{opacity:1}
+  .btn--sm{padding:13px 20px;font-size:14px}
+  .hdr--light:not(.is-solid) .btn--sm{--bg:var(--teal-900);--fg:var(--white);--hover:var(--teal-700)}
+
+  .burger{display:none;width:44px;height:44px;position:relative;margin-left:auto}
+  .burger i{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .5s var(--ease),top .5s var(--ease)}
+  .burger i:first-of-type{top:17px}.burger i:last-of-type{top:26px}
+  .burger[aria-expanded="true"] i:first-of-type{top:21.5px;transform:rotate(45deg)}
+  .burger[aria-expanded="true"] i:last-of-type{top:21.5px;transform:rotate(-45deg)}
+
+  .mnav{position:fixed;inset:0;z-index:49;background:var(--teal-900);color:var(--white);padding-top:110px;overflow:auto;clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease-io)}
+  .mnav.is-open{clip-path:inset(0 0 0 0)}
+  .mnav__in{display:grid;gap:36px;padding-bottom:48px}
+  .mnav__group .eyebrow{color:var(--gold);margin-bottom:10px}
+  .mnav__group ul,.mnav__small{list-style:none;margin:0;padding:0}
+  .mnav__group li{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(.25s + var(--i) * .05s)}
+  .mnav.is-open .mnav__group li{opacity:1;transform:none}
+  .mnav__group a{font-family:var(--serif);font-weight:300;font-size:40px;line-height:1.25}
+  .mnav__group a[href]:hover{color:var(--gold)}
+  .mnav__small{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px;opacity:.8;border-top:1px solid rgba(255,255,255,.14);padding-top:24px}
+  .mnav__contact{display:grid;gap:6px;font-size:17px}
+
+  @media (max-width:1240px){ .hdr__phone{display:none} }
+  @media (max-width:1100px){
+    .hdr__util,.hdr__nav,.hdr__cta{display:none}
+    .burger{display:block}
+    .hdr__main{height:72px}
+    .hdr__logo{width:132px}
+  }
+  @media (min-width:1101px){ .mnav{display:none} }
+  :global(body.menu-open){overflow:hidden}
+  :global(body.menu-open) .hdr{background:var(--teal-900);color:var(--white)}
+  :global(body.menu-open) .hdr .hdr__logo{color:var(--gold)}
+</style>
+
+<script>
+  const hdr = document.querySelector('[data-header]');
+  const burger = document.querySelector('[data-burger]');
+  const mnav = document.querySelector('[data-mnav]');
+  let lastY = window.scrollY;
+  const onScroll = () => {
+    const y = window.scrollY;
+    hdr.classList.toggle('is-solid', y > 40);
+    const goingDown = y > lastY && y > 320;
+    if (!document.body.classList.contains('menu-open')) hdr.classList.toggle('is-hidden', goingDown);
+    lastY = y;
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  burger?.addEventListener('click', () => {
+    const open = burger.getAttribute('aria-expanded') !== 'true';
+    burger.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('menu-open', open);
+    if (open) { mnav.hidden = false; requestAnimationFrame(() => mnav.classList.add('is-open')); }
+    else { mnav.classList.remove('is-open'); setTimeout(() => (mnav.hidden = true), 700); }
+  });
+</script>

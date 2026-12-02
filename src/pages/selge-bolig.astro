@@ -1,0 +1,286 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Stars from '../components/Stars.astro';
+import estates from '../data/estates.json';
+import employees from '../data/employees.json';
+import reviews from '../data/reviews.json';
+import { office } from '../data/site.js';
+
+const img = (a, k = 'imgs') => estates.find((e) => e.addr === a)?.[k][0];
+const steps = [
+  { t: 'Boligprat og verdivurdering', d: 'Vi starter med en uforpliktende prat hjemme hos deg. Megleren ser boligen, nabolaget og mulighetene — og gir deg en realistisk vurdering av hva boligen kan oppnå i dagens marked.', img: img('Bærumsveien 196') },
+  { t: 'Forberedelser til salg', d: 'Vi planlegger tidslinjen sammen, koordinerer tilstandsrapport, styling og foto, og sørger for at all dokumentasjon er på plass før boligen legges ut.', img: img('Boyes vei 2B') },
+  { t: 'Digital markedsføring', d: 'Gjennom våre digitale løsninger skaper vi interessen du trenger for din bolig på helt nye måter — tilpasset de digitale mediene folk bruker i boligjakten.', img: img('Asta Hanssens vei 54') },
+  { t: 'Visning', d: 'Vi kjenner hele Bærum godt, og vet hva boligkjøperne i disse områdene er opptatt av. Det bruker vi når vi viser frem boligen og følger opp interessentene.', img: img('Bærumsveien 227') },
+  { t: 'Budrunde', d: 'Du holdes tett oppdatert gjennom hele budrunden, og får faglige råd underveis slik at du kan ta trygge beslutninger.', img: img('Vollsveien 109A') },
+  { t: 'Kontrakt og overtakelse', d: 'Vi følger deg helt frem til kontraktsmøte, oppgjør og overtakelse — slik at salget avsluttes like ryddig som det startet.', img: img('Myrveien 11D') },
+];
+const values = [
+  { t: 'Kunnskap', d: 'Lokalkunnskap om hele Bærum og meglere med lang erfaring fra området.' },
+  { t: 'Tillit', d: `${office.rating.toString().replace('.', ',')} i snitt fra ${office.ratingCount} kunder som har solgt og kjøpt med oss.` },
+  { t: 'Trygghet', d: 'Tett oppfølging fra første samtale til visning, budrunde, salg og overtakelse.' },
+];
+const saleReviews = reviews.filter((r) => /salg|prosess/i.test(r.text)).slice(0, 3);
+const brokers = employees.filter((e) => /Eiendomsmegler(?!fullmektig)/.test(e.title));
+---
+<Base title="Selge bolig i Bærum · Nordvik Bærum" theme="light" current="/selge-bolig" description="Selge bolig i Bærum? Slik hjelper Nordvik Bærum deg til et godt salg – fra verdivurdering til overtakelse.">
+  <!-- HERO -->
+  <section class="shero">
+    <div class="wrap shero__grid">
+      <div class="shero__txt">
+        <p class="eyebrow crumb reveal"><a href="/">Nordvik Bærum</a><span aria-hidden="true">/</span><span>Selge bolig</span></p>
+        <h1 class="h1 reveal" style="--d:.06s">Selge bolig?<br /><em class="serif-i">Slik hjelper vi deg til et godt salg.</em></h1>
+        <p class="lead muted reveal" style="--d:.14s">Et boligsalg er en av de største økonomiske beslutningene du tar. Vi gjør prosessen oversiktlig, trygg og tilpasset deg — hele veien.</p>
+        <div class="shero__ctas reveal" style="--d:.2s">
+          <a class="btn btn--dark" href="#verdivurdering">Avtal møte <Arrow /></a>
+          <a class="link" href="#prosessen">Se hvordan vi jobber</a>
+        </div>
+      </div>
+      <figure class="shero__img img-reveal"><img src={img('Humleveien 35')} alt="Enebolig med stor hage i Bærum" width="1600" height="1067" fetchpriority="high" /></figure>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values">
+    <div class="wrap values__grid">
+      {values.map((v, i) => (
+        <div class="value reveal" style={`--d:${i * 0.08}s`}>
+          <span class="value__n">0{i + 1}</span>
+          <h2 class="h3">{v.t}</h2>
+          <p class="muted">{v.d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section bg-teal process" id="prosessen">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Prosessen</span>
+          <h2 class="h2 reveal">Seks steg fra boligprat<br />til overtakelse</h2>
+        </div>
+        <p class="process__intro reveal">Du vet alltid hvor i prosessen du er, hva som skjer videre og hvem du skal ringe.</p>
+      </div>
+      <div class="process__grid">
+        <div class="process__media" aria-hidden="true">
+          <div class="process__frame">
+            {steps.map((s, i) => <img class={i === 0 ? 'is-on' : ''} data-step-img={i} src={s.img} alt="" loading={i === 0 ? 'eager' : 'lazy'} />)}
+          </div>
+          <p class="process__now"><span data-step-n>01</span> / 06</p>
+        </div>
+        <ol class="steps">
+          {steps.map((s, i) => (
+            <li class={`step${i === 0 ? ' is-on' : ''}`} data-step={i}>
+              <span class="step__n">0{i + 1}</span>
+              <div>
+                <h3 class="step__t">{s.t}</h3>
+                <p class="step__d">{s.d}</p>
+                <img class="step__img" src={s.img} alt="" loading="lazy" />
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section sreviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Fra våre selgere</span>
+          <h2 class="h2 reveal">Hva kundene sier<br />om salget</h2>
+        </div>
+        <div class="sreviews__score reveal"><Stars value={office.rating} /><p><strong>{office.rating.toString().replace('.', ',')}</strong> · {office.ratingCount} vurderinger</p></div>
+      </div>
+      <div class="sreviews__grid">
+        {saleReviews.map((r, i) => (
+          <figure class="rcard reveal" style={`--d:${i * 0.08}s`}>
+            <Stars value={r.rating} />
+            <blockquote>«{r.text}»</blockquote>
+            <figcaption>{r.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section class="section bg-sand form-sec" id="verdivurdering">
+    <div class="wrap form__grid">
+      <div class="form__intro">
+        <span class="eyebrow">Verdivurdering</span>
+        <h2 class="h2">Vi hjelper deg med å se muligheter i boligen din.</h2>
+        <p class="lead">Fyll ut skjemaet, så tar en av våre meglere kontakt for å avtale et uforpliktende møte.</p>
+        <ul class="form__facts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Uforpliktende og kostnadsfritt</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Megler med lokalkunnskap om ditt område</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Velg gjerne hvilken megler du ønsker</li>
+        </ul>
+        <p class="form__call">Foretrekker du å ringe? <a class="link" href={`tel:${office.tel}`}>{office.phone}</a></p>
+      </div>
+
+      <form class="form" data-form novalidate>
+        <div class="form__step" data-fs>
+          <div class="field field--full"><input id="addr" name="adresse" required placeholder=" " autocomplete="street-address" /><label for="addr">Adresse på boligen</label></div>
+          <div class="field"><input id="zip" name="postnummer" required placeholder=" " inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="postal-code" /><label for="zip">Postnummer</label></div>
+          <div class="field">
+            <select id="when" name="tidspunkt" required>
+              <option value="" disabled selected hidden></option>
+              <option>Så snart som mulig</option><option>Innen 3 måneder</option><option>Innen 6 måneder</option><option>Vet ikke ennå</option>
+            </select><label for="when">Når vil du selge?</label>
+          </div>
+          <div class="field field--full"><input id="name" name="navn" required placeholder=" " autocomplete="name" /><label for="name">Fullt navn</label></div>
+          <div class="field"><input id="tel" name="telefon" type="tel" required placeholder=" " autocomplete="tel" /><label for="tel">Telefon</label></div>
+          <div class="field"><input id="mail" name="epost" type="email" required placeholder=" " autocomplete="email" /><label for="mail">E-post</label></div>
+          <div class="field field--full">
+            <select id="broker" name="megler">
+              <option value="">Ingen preferanse</option>
+              {brokers.map((b) => <option>{b.name}</option>)}
+            </select><label for="broker" class="is-up">Ønsket megler (valgfritt)</label>
+          </div>
+          <label class="check field--full"><input type="checkbox" required /><span>Jeg samtykker til at Nordvik Bærum kontakter meg om verdivurdering.</span></label>
+          <button class="btn btn--dark form__submit" type="submit">Bestill verdivurdering <Arrow /></button>
+          <p class="form__err" data-err hidden>Fyll ut feltene som er markert, så sender vi forespørselen.</p>
+        </div>
+        <div class="form__done" data-done hidden tabindex="-1">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14 24.5l7 7 13-14"/></svg>
+          <h3 class="h3">Takk! Vi har mottatt forespørselen.</h3>
+          <p class="muted">En megler fra Nordvik Bærum tar kontakt med deg for å avtale et møte.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .shero{padding:calc(var(--header-h) + 44px + clamp(32px,5vw,72px)) 0 clamp(56px,7vw,96px)}
+  .shero__grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,6vw,96px);align-items:center}
+  .crumb{display:flex;gap:10px;color:var(--teal-700);margin-bottom:28px}
+  .crumb a{border-bottom:1px solid transparent;transition:border-color .3s}
+  .crumb a:hover{border-color:currentColor}
+  .crumb span:first-of-type{opacity:.5}
+  .shero h1{color:var(--teal-900)}
+  .shero h1 em{color:var(--teal-700);display:inline-block;margin-top:6px}
+  .shero__txt{display:grid;gap:28px}
+  .shero__ctas{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+  .shero__img{margin:0;aspect-ratio:4/5;overflow:hidden}
+  .shero__img img{width:100%;height:100%;object-fit:cover}
+
+  .values{padding-bottom:clamp(72px,9vw,128px)}
+  .values__grid{display:grid;grid-template-columns:repeat(3,1fr)}
+  .value{padding:36px 32px 0 0;display:grid;gap:12px;align-content:start;border-top:1px solid var(--line)}
+  .value + .value{padding-left:32px;border-left:1px solid var(--line)}
+  .value__n{font-size:13px;font-weight:500;color:var(--teal-700);letter-spacing:.1em}
+  .value h2{color:var(--teal-900)}
+
+  .process__intro{max-width:380px;color:rgba(255,255,255,.78)}
+  .process__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px)}
+  .process__media{position:sticky;top:110px;align-self:start}
+  .process__frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--teal-850)}
+  .process__frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s var(--ease),transform 1.6s var(--ease)}
+  .process__frame img.is-on{opacity:1;transform:scale(1)}
+  .process__now{margin-top:18px;font-size:14px;letter-spacing:.1em;color:rgba(255,255,255,.7)}
+  .process__now span{color:var(--gold)}
+  .steps{list-style:none;margin:0;padding:0}
+  .step{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:44px 0;border-top:1px solid rgba(255,255,255,.14);opacity:.45;transition:opacity .6s var(--ease)}
+  .step:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+  .step.is-on{opacity:1}
+  .step__n{font-family:var(--serif);font-weight:300;font-size:28px;color:var(--gold);line-height:1.2}
+  .step__t{font-size:clamp(28px,2.8vw,40px);margin-bottom:14px}
+  .step__d{color:rgba(255,255,255,.82);max-width:520px}
+  .step__img{display:none}
+
+  .sreviews__score :global(.stars){color:var(--teal-700)}
+  .sreviews__score{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--grey)}
+  .sreviews__score strong{color:var(--teal-900);font-weight:500}
+  .sreviews__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.4vw,32px)}
+  .rcard{margin:0;padding:36px;background:var(--paper);display:flex;flex-direction:column;gap:20px;transition:background .5s var(--ease),transform .6s var(--ease)}
+  .rcard:hover{background:var(--mist);transform:translateY(-6px)}
+  .rcard :global(.stars){color:var(--teal-700)}
+  .rcard blockquote{margin:0;font-family:var(--serif);font-weight:300;font-size:22px;line-height:1.35;color:var(--teal-900)}
+  .rcard figcaption{margin-top:auto;font-size:14px;font-weight:500;color:var(--teal-700)}
+
+  .form__grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(40px,7vw,120px);align-items:start}
+  .form__intro{display:grid;gap:24px}
+  .form__intro .eyebrow{color:var(--teal-700)}
+  .form__intro h2{color:var(--teal-900)}
+  .form__intro .lead{color:#3c4a4b}
+  .form__facts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .form__facts li{display:flex;gap:12px;align-items:center}
+  .form__facts svg{width:22px;height:22px;color:var(--teal-700);flex:none}
+  .form__call{font-size:15px;color:#3c4a4b}
+  .form{background:var(--white);padding:clamp(28px,4vw,56px)}
+  .form__step{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{position:relative}
+  .field--full{grid-column:1/-1}
+  .field input,.field select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px 16px 10px;appearance:none;transition:border-color .3s,box-shadow .3s}
+  .field select{cursor:pointer}
+  .field input:hover,.field select:hover{border-color:#b9c6c9}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--teal-900);box-shadow:0 0 0 3px rgba(0,45,50,.08)}
+  .field label{position:absolute;left:17px;top:18px;font-size:16px;color:var(--grey);pointer-events:none;transform-origin:left;transition:transform .3s var(--ease),color .3s}
+  .field input:focus + label,.field input:not(:placeholder-shown) + label,.field select:focus + label,.field select:valid + label,.field label.is-up{transform:translateY(-11px) scale(.76);color:var(--teal-700)}
+  .field:has(select)::after{content:"";position:absolute;right:20px;top:50%;width:7px;height:7px;border-right:1.4px solid var(--teal-900);border-bottom:1.4px solid var(--teal-900);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+  .field.is-bad input,.field.is-bad select{border-color:#b0413e}
+  .check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--grey);cursor:pointer;margin-top:6px}
+  .check input{width:18px;height:18px;accent-color:var(--teal-900);margin-top:2px;flex:none}
+  .form__submit{grid-column:1/-1;justify-content:center;margin-top:8px}
+  .form__err{grid-column:1/-1;font-size:14px;color:#b0413e}
+  .form__done{display:grid;gap:14px;justify-items:start;padding:24px 0}
+  .form__done svg{width:56px;height:56px;color:var(--teal-700)}
+  .form__done h3{color:var(--teal-900)}
+
+  @media (max-width:1024px){
+    .shero__grid,.form__grid{grid-template-columns:1fr}
+    .shero__img{aspect-ratio:16/10}
+    .process__grid{grid-template-columns:1fr}
+    .process__media{display:none}
+    .step{opacity:1}
+    .step__img{display:block;margin-top:24px;aspect-ratio:16/10;object-fit:cover;width:100%}
+    .sreviews__grid{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .shero{padding-top:calc(72px + 40px)}
+    .values__grid{grid-template-columns:1fr}
+    .value,.value + .value{padding:28px 0;border-left:0;border-bottom:1px solid var(--line)}
+    .form__step{grid-template-columns:1fr}
+    .step{grid-template-columns:44px 1fr}
+  }
+</style>
+
+<script>
+  // Scroll-linked process steps
+  const steps = [...document.querySelectorAll('[data-step]')];
+  const imgs = [...document.querySelectorAll('[data-step-img]')];
+  const nEl = document.querySelector('[data-step-n]');
+  const setStep = (i) => {
+    steps.forEach((s, k) => s.classList.toggle('is-on', k === i));
+    imgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
+    nEl.textContent = String(i + 1).padStart(2, '0');
+  };
+  const sio = new IntersectionObserver((es) => {
+    es.forEach((e) => { if (e.isIntersecting) setStep(+e.target.dataset.step); });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach((s) => sio.observe(s));
+
+  // Form (demo: validates and shows confirmation)
+  const form = document.querySelector('[data-form]');
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    let ok = true;
+    form.querySelectorAll('[required]').forEach((f) => {
+      const bad = !f.checkValidity();
+      f.closest('.field')?.classList.toggle('is-bad', bad);
+      if (bad) ok = false;
+    });
+    form.querySelector('[data-err]').hidden = ok;
+    if (!ok) return;
+    form.querySelector('[data-fs]').hidden = true;
+    const done = form.querySelector('[data-done]'); done.hidden = false; done.focus();
+  });
+  form.querySelectorAll('input,select').forEach((f) => f.addEventListener('input', () => f.closest('.field')?.classList.remove('is-bad')));
+</script>
